@@ -1,0 +1,53 @@
+
+3. Validate
+Close Excel and run python results.py prepare again. Resolve review/issues.txt
+until all rows match. Verify the expected total, addresses and source page
+references in matches.xlsx. Inspect PDF contents including first, middle and
+last pages for clarity and unintended data. Only files listed in matches.xlsx
+belong to this run. Old PDFs can remain after a shorter run. Never send the
+whole folder. Changes to Excel or source PDFs require running prepare again.
+The report is for review only. Sending reads review/batch.json. Protect the
+whole folder from edits and unauthorized access.
+
+4. Test privately
+Use your authorized Google Workspace or Gmail mailbox. The tool connects
+to smtp.gmail.com on port 587 using STARTTLS. Enable Google 2-Step Verification
+and create a dedicated app password at https://myaccount.google.com/apppasswords
+if allowed by your school. Enter the full Gmail address and that app password
+only in the local terminal. Never use your regular Google password. Revoke
+the app password when finished. If unavailable, ask IT for an approved OAuth
+or relay setup. That requires a different login integration.
+Check current account limits and other mailbox activity before sending.
+https://support.google.com/a/answer/166852
+https://support.google.com/mail/answer/22839
+
+python results.py test
+
+Type TEST when prompted. This sends the first actual attachment to the sender
+only. Use the fictional set first. Use real results only with an authorized
+mailbox. Review the message, attachment and reply address.
+
+5. Release
+python results.py send --limit 5
+python results.py status
+
+Type SEND to release to actual recipients. Check for bounces, then repeat
+with a suitable cap, for example
+python results.py send --limit 100 --delay 5
+
+Delay is seconds between messages. The tool also caps live attempts in this folder
+at 400 per rolling 24 hours, a conservative local choice. Allow at least
+five sending windows for 2,000 students. Google may impose lower limits.
+Tests, other mail, and other folders are outside this counter. Use one operator and
+one copy. Keep history.sqlite throughout this exam. It skips accepted seats
+even if you later change their address. Acceptance does not prove delivery.
+Monitor the sender inbox and provider logs for failures.
+
+If sending stops, run status. An uncertain record blocks further sending to
+prevent duplicates. Have IT check the message ID in the provider trace.
+After backing up history.sqlite, an administrator can use a SQLite editor
+on table log to change that seat's status to accepted if confirmed accepted,
+or delete only that uncertain row if confirmed never accepted. Leave unknown
+cases blocked. Never reset the log to retry. Handle bounced mail separately
+after verifying the corrected address. Retain and dispose of local records
+under your institution's policy.
